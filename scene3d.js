@@ -2,7 +2,6 @@ import * as THREE from "three";
 
 const UNIT = 0.025;
 const WORLD_LENGTH = 4100 * UNIT;
-
 function material(color, extras = {}) {
   return new THREE.MeshStandardMaterial({ color, roughness: 0.58, metalness: 0.24, ...extras });
 }
@@ -29,37 +28,37 @@ function registerLandmarkCollision(solidRects, cameraBlockers, x, z, halfWidth, 
 
 function createMainHeroModel() {
   const root = new THREE.Group();
-  const skin = material(0xd49da0, { roughness: 0.78 });
-  const hair = material(0xf3f3ff, { color: 0xf3f3ff, roughness: 0.31, metalness: 0.08, emissive: 0x5c5b83, emissiveIntensity: 0.12 });
-  const hairShade = material(0xb9b9d8, { roughness: 0.38, metalness: 0.08 });
-  const jacket = material(0x10182f, { roughness: 0.48, metalness: 0.24 });
-  const jacketBlue = material(0x1a2b52, { roughness: 0.4, metalness: 0.34 });
-  const collar = material(0x080d20, { roughness: 0.36, metalness: 0.38 });
-  const pants = material(0x101528, { roughness: 0.66, metalness: 0.18 });
-  const blueEye = material(0x25caff, { emissive: 0x00aaff, emissiveIntensity: 2.8, roughness: 0.18, metalness: 0.3 });
-  const pinkEye = material(0xe86cff, { emissive: 0xc52cff, emissiveIntensity: 2.8, roughness: 0.18, metalness: 0.3 });
-  const pupil = material(0x171a36, { roughness: 0.18 });
+  const skin = material(0xe8b99e, { roughness: 0.82 });
+  const hair = material(0x26334a, { roughness: 0.58, metalness: 0.04 });
+  const hairShade = material(0x43516b, { roughness: 0.62, metalness: 0.03 });
+  const jacket = material(0x17394b, { roughness: 0.62, metalness: 0.12 });
+  const jacketBlue = material(0x28647a, { roughness: 0.5, metalness: 0.18 });
+  const collar = material(0x102536, { roughness: 0.55, metalness: 0.16 });
+  const pants = material(0x202d43, { roughness: 0.72, metalness: 0.1 });
+  const blueEye = material(0x5b9bb0, { roughness: 0.3, metalness: 0.12 });
+  const pinkEye = material(0x5b9bb0, { roughness: 0.3, metalness: 0.12 });
+  const pupil = material(0x263347, { roughness: 0.28 });
   const glow = material(0x9deaff, { emissive: 0x48bfff, emissiveIntensity: 2.5, metalness: 0.42, roughness: 0.2 });
 
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 0.63, 4, 10), jacket);
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.68, 4, 10), jacket);
   body.position.y = 1.02;
   root.add(body);
   box(root, 0.31, 0.59, 0.08, jacketBlue, 0, 1.1, 0.214, { roughness: 0.43, metalness: 0.35 });
   box(root, 0.055, 0.47, 0.035, glow, 0, 1.15, 0.263, { emissive: 0x4bd5ff, emissiveIntensity: 0.85 });
-  const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.31, 0.48, 8, 1), jacket);
-  hem.position.y = 0.59;
+  const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.27, 0.34, 10, 1), jacket);
+  hem.position.y = 0.62;
   hem.rotation.y = Math.PI / 8;
   root.add(hem);
-  box(root, 0.59, 0.23, 0.35, jacket, 0, 1.39, 0.015, { roughness: 0.42, metalness: 0.32 });
-  const leftCollar = box(root, 0.18, 0.42, 0.29, collar, -0.24, 1.52, 0.17);
+  box(root, 0.48, 0.19, 0.31, jacket, 0, 1.39, 0.015, { roughness: 0.52, metalness: 0.2 });
+  const leftCollar = box(root, 0.13, 0.3, 0.24, collar, -0.19, 1.49, 0.16);
   leftCollar.rotation.z = 0.12;
-  const rightCollar = box(root, 0.18, 0.42, 0.29, collar, 0.24, 1.52, 0.17);
+  const rightCollar = box(root, 0.13, 0.3, 0.24, collar, 0.19, 1.49, 0.16);
   rightCollar.rotation.z = -0.12;
   box(root, 0.24, 0.24, 0.2, collar, 0, 1.49, 0.12);
   for (const side of [-1, 1]) {
-    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), jacketBlue);
-    shoulder.position.set(side * 0.27, 1.3, 0);
-    shoulder.scale.set(1.1, 0.76, 1.02);
+    const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), jacketBlue);
+    shoulder.position.set(side * 0.24, 1.3, 0);
+    shoulder.scale.set(1.05, 0.8, 0.96);
     root.add(shoulder);
   }
 
@@ -134,39 +133,43 @@ function createMainHeroModel() {
     mesh.castShadow = true;
     root.add(mesh);
   };
-  for (let index = 0; index < 17; index += 1) {
+  for (let index = 0; index < 7; index += 1) {
     const angle = index * 2.399;
-    const spread = 0.13 + (index % 3) * 0.025;
+    const spread = 0.11 + (index % 3) * 0.025;
     const x = Math.cos(angle) * spread;
     const z = Math.sin(angle) * spread;
-    const length = 0.54 + ((index * 7) % 5) * 0.065;
-    spike(x, 2.015 + Math.sin(angle * 2) * 0.025, z, [Math.cos(angle) * 0.76, 0.38 + (index % 4) * 0.07, Math.sin(angle) * 0.76], length, 0.145 + (index % 3) * 0.018, index % 5 === 0, Math.sin(angle) * 0.07);
+    const length = 0.28 + ((index * 7) % 3) * 0.045;
+    spike(x, 2.015 + Math.sin(angle * 2) * 0.025, z, [0.22 + Math.cos(angle) * 0.18, 0.92, Math.sin(angle) * 0.2], length, 0.13 + (index % 2) * 0.015, index % 3 === 0, 0.08);
   }
-  spike(-0.18, 2.13, -0.12, [-0.25, 0.9, -0.32], 0.64, 0.19, false, -0.08);
-  spike(0.12, 2.17, -0.14, [0.14, 0.92, -0.34], 0.59, 0.17, true, 0.08);
-  spike(-0.17, 2.37, 0.19, [-0.3, -0.95, 0.12], 0.36, 0.12, false, -0.055);
-  spike(0.02, 2.4, 0.2, [-0.03, -1, 0.12], 0.38, 0.125, true, 0.035);
-  spike(0.19, 2.36, 0.17, [0.35, -0.9, 0.1], 0.35, 0.115, false, 0.06);
+  spike(-0.13, 2.13, 0.1, [0.18, -0.95, 0.18], 0.29, 0.13, false, 0.06);
+  spike(0.02, 2.15, 0.13, [0.08, -1, 0.15], 0.3, 0.13, true, 0.08);
+  spike(0.16, 2.12, 0.08, [0.27, -0.92, 0.12], 0.25, 0.12, false, 0.1);
   sphere(root, 0.068, skin, -0.286, 1.85, 0.005, [0.72, 1.1, 0.6]);
   sphere(root, 0.068, skin, 0.286, 1.85, 0.005, [0.72, 1.1, 0.6]);
   box(root, 0.13, 0.025, 0.035, hairShade, -0.11, 2.005, 0.258).rotation.z = 0.08;
   box(root, 0.13, 0.025, 0.035, hairShade, 0.11, 2.005, 0.258).rotation.z = -0.08;
-  sphere(root, 0.09, 0xf9f5ff, -0.11, 1.95, 0.258, [1.18, 0.72, 0.48]);
-  sphere(root, 0.09, 0xf9f5ff, 0.11, 1.95, 0.258, [1.18, 0.72, 0.48]);
-  sphere(root, 0.055, blueEye, -0.11, 1.95, 0.296, [0.94, 1, 0.65]);
-  sphere(root, 0.055, pinkEye, 0.11, 1.95, 0.296, [0.94, 1, 0.65]);
+  sphere(root, 0.078, 0xf9f5ff, -0.11, 1.95, 0.258, [1.18, 0.62, 0.48]);
+  sphere(root, 0.078, 0xf9f5ff, 0.11, 1.95, 0.258, [1.18, 0.62, 0.48]);
+  sphere(root, 0.044, blueEye, -0.11, 1.95, 0.296, [0.94, 0.9, 0.65]);
+  sphere(root, 0.044, pinkEye, 0.11, 1.95, 0.296, [0.94, 0.9, 0.65]);
   sphere(root, 0.027, pupil, -0.11, 1.95, 0.33, [0.88, 1, 0.55]);
   sphere(root, 0.027, pupil, 0.11, 1.95, 0.33, [0.88, 1, 0.55]);
   sphere(root, 0.016, 0xffffff, -0.129, 1.977, 0.35, [0.7, 0.7, 0.5]);
   sphere(root, 0.016, 0xffffff, 0.091, 1.977, 0.35, [0.7, 0.7, 0.5]);
   sphere(root, 0.028, 0xc98c91, 0, 1.83, 0.315, [0.62, 0.82, 0.52]);
-  const mouth = box(root, 0.105, 0.014, 0.012, 0x653e56, 0, 1.735, 0.284, { roughness: 0.86 });
+  const mouth = box(root, 0.09, 0.018, 0.012, 0x9a5e63, 0, 1.735, 0.284, { roughness: 0.86 });
   mouth.rotation.z = -0.015;
 
   const sword = new THREE.Group();
-  const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.09, 1.16, 8), glow);
-  blade.position.y = 0.47;
-  blade.rotation.z = -0.36;
+  const bladeShape = new THREE.Shape();
+  bladeShape.moveTo(-0.035, -0.02);
+  bladeShape.lineTo(0.04, -0.02);
+  bladeShape.lineTo(0.055, 0.35);
+  bladeShape.quadraticCurveTo(0.18, 0.57, 0.14, 0.91);
+  bladeShape.quadraticCurveTo(0.02, 0.78, -0.025, 0.55);
+  bladeShape.lineTo(-0.035, -0.02);
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape, { depth: 0.035, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.012, bevelThickness: 0.012 }), material(0xc8e3e8, { roughness: 0.28, metalness: 0.72, emissive: 0x1c5261, emissiveIntensity: 0.35 }));
+  blade.position.set(-0.018, 0.02, -0.015);
   sword.add(blade);
   const guard = box(sword, 0.28, 0.065, 0.1, 0x9a71ff, 0, 0.06, 0, { emissive: 0x674cff, emissiveIntensity: 1.2, metalness: 0.55 });
   guard.rotation.z = -0.36;
@@ -181,6 +184,7 @@ function createMainHeroModel() {
   slash.rotation.z = -0.45;
   slash.visible = false;
   root.add(slash);
+  root.scale.set(0.94, 1.18, 0.94);
   root.userData = { legs, arms, sword, slash, body, head };
   return root;
 }
@@ -455,6 +459,51 @@ function createBuilding(parent, x, z, width, height, depth, index) {
   return building;
 }
 
+function createCityCar(parent, x, z, color = 0x38bbcf, rotation = 0) {
+  const car = new THREE.Group();
+  box(car, 2.15, 0.48, 0.96, color, 0, 0.53, 0, { roughness: 0.32, metalness: 0.58, emissive: color, emissiveIntensity: 0.08 });
+  box(car, 1.12, 0.48, 0.76, 0x8de9f1, -0.08, 0.91, 0, { roughness: 0.2, metalness: 0.34, transparent: true, opacity: 0.78 });
+  const rubber = material(0x151b2d, { roughness: 0.92 });
+  box(car, 0.38, 0.16, 0.84, color, 0.88, 0.52, 0, { emissive: color, emissiveIntensity: 0.24 });
+  for (const xWheel of [-0.68, 0.68]) for (const zWheel of [-0.49, 0.49]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.14, 12), rubber);
+    wheel.rotation.x = Math.PI / 2;
+    wheel.position.set(xWheel, 0.28, zWheel);
+    car.add(wheel);
+  }
+  for (const side of [-1, 1]) {
+    box(car, 0.16, 0.13, 0.035, 0xdffaff, 1.08, 0.59, side * 0.32, { emissive: 0x66ddff, emissiveIntensity: 1.8 });
+    box(car, 0.14, 0.12, 0.035, 0xff5f86, -1.08, 0.58, side * 0.31, { emissive: 0xff315e, emissiveIntensity: 1.4 });
+  }
+  car.position.set(x, 0, z);
+  car.rotation.y = rotation;
+  car.traverse((object) => { if (object.isMesh) object.castShadow = true; });
+  parent.add(car);
+  return car;
+}
+
+function createCitizen(parent, x, z, color = 0xff78bd, facing = 0) {
+  const citizen = new THREE.Group();
+  const coat = material(color, { roughness: 0.62, metalness: 0.12, emissive: color, emissiveIntensity: 0.08 });
+  const skin = material(0xf1bd9f, { roughness: 0.82 });
+  const legs = [];
+  for (const side of [-1, 1]) {
+    const leg = box(citizen, 0.11, 0.55, 0.12, 0x1b2945, side * 0.12, 0.34, 0);
+    legs.push(leg);
+  }
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.46, 3, 8), coat);
+  body.position.y = 0.86;
+  citizen.add(body);
+  sphere(citizen, 0.16, skin.color, 0, 1.43, 0.02, [1, 1.08, 0.92]);
+  box(citizen, 0.34, 0.11, 0.28, 0x26384f, 0, 1.57, -0.02);
+  citizen.position.set(x, 0, z);
+  citizen.rotation.y = facing;
+  citizen.userData.legs = legs;
+  citizen.traverse((object) => { if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; } });
+  parent.add(citizen);
+  return citizen;
+}
+
 function createVillageHouse(parent, x, z, index = 0) {
   const house = new THREE.Group();
   const walls = [0xff9eaa, 0xffd66e, 0x7fe0bc, 0xd58cff, 0x78caff, 0xffad67, 0xf279c7, 0xc3e86b][index % 8];
@@ -562,6 +611,28 @@ function createVillageGarden(parent, x, z, index = 0) {
   garden.position.set(x, 0, z);
   parent.add(garden);
   return garden;
+}
+
+function createVillageResident(parent, x, z, outfitColor, hairColor = 0x342c3c) {
+  const resident = new THREE.Group();
+  const outfit = material(outfitColor, { roughness: 0.86 });
+  const hair = material(hairColor, { roughness: 0.82 });
+  const skin = material(0xe5b596, { roughness: 0.9 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.42, 3, 7), outfit);
+  body.position.y = 0.72;
+  resident.add(body);
+  sphere(resident, 0.17, skin, 0, 1.18, 0.02, [0.92, 1.04, 0.9]);
+  sphere(resident, 0.18, hair, 0, 1.31, -0.025, [1, 0.48, 0.92]);
+  for (const side of [-1, 1]) {
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.24, 2, 6), outfit);
+    sleeve.position.set(side * 0.22, 0.76, 0.02);
+    sleeve.rotation.z = side * -0.16;
+    resident.add(sleeve);
+    box(resident, 0.13, 0.12, 0.25, 0x3a3140, side * 0.12, 0.12, 0.04);
+  }
+  resident.position.set(x, 0, z);
+  parent.add(resident);
+  return resident;
 }
 
 function createHill(parent, x, z, scale = 1) {
@@ -941,10 +1012,14 @@ export function createScene(canvas, previewCanvas) {
   const originalSkyColor = scene.background.clone();
   const daylightSkyColor = new THREE.Color(0x526c8c);
   const restoredSkyColor = new THREE.Color(0x2b4c78);
+  const snowSkyColor = new THREE.Color(0x7488a8);
+  const rainSkyColor = new THREE.Color(0x0b1937);
   scene.fog = new THREE.Fog(0x1a194a, 37, 105);
   const originalFogColor = scene.fog.color.clone();
   const daylightFogColor = new THREE.Color(0x344c6b);
   const restoredFogColor = new THREE.Color(0x244968);
+  const snowFogColor = new THREE.Color(0x607a99);
+  const rainFogColor = new THREE.Color(0x132745);
   const dayMoonColor = new THREE.Color(0xffd7c5);
   const nightMoonColor = new THREE.Color(0xf35483);
   const cycleSkyColor = new THREE.Color();
@@ -994,6 +1069,8 @@ export function createScene(canvas, previewCanvas) {
   const backdrop = addBackdrop(scene);
   const nightBackdropColor = backdrop.sky.material.color.clone();
   const sunsetBackdropColor = new THREE.Color(0xf08a99);
+  const snowBackdropColor = new THREE.Color(0x91a9c2);
+  const rainBackdropColor = new THREE.Color(0x101d37);
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(WORLD_LENGTH + 8, 190), material(0x171d38, { roughness: 0.44, metalness: 0.38 }));
   floor.rotation.x = -Math.PI / 2;
@@ -1040,16 +1117,192 @@ export function createScene(canvas, previewCanvas) {
     crossStreet.receiveShadow = true;
     scene.add(crossStreet);
   }
+  // Fill the side streets with small, walkable neighborhoods instead of leaving
+  // the space behind the main road as an empty plaza.
+  const districtBlocks = [
+    [14, -23, 0], [14, 23, 1], [36, -24, 2], [59, 24, 3],
+    [78, -23, 4], [98, 23, 5], [3, 24, 6], [57, -24, 7]
+  ];
+  districtBlocks.forEach(([x, z, variant], index) => {
+    const house = index % 2 === 0
+      ? createVillageHouse(scene, x, z, variant)
+      : createBuilding(scene, x, z, 5.3, 8.5 + (index % 3) * 1.8, 4.4, variant + 12);
+    if (index % 2 === 1 && z > 0) house.rotation.y = Math.PI;
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.75, 2.3, house);
+    const garden = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 6.2), material(index % 2 ? 0x31583e : 0x3d6844, { roughness: 0.96 }));
+    garden.rotation.x = -Math.PI / 2;
+    garden.position.set(x, -0.085, z + (z > 0 ? 4.8 : -4.8));
+    garden.receiveShadow = true;
+    scene.add(garden);
+    for (const side of [-1, 1]) {
+      const treeX = x + side * 4.5;
+      const tree = createTree(scene, treeX, z + (z > 0 ? 4.4 : -4.4), 90 + index * 2 + side);
+      registerLandmarkCollision(solidRects, cameraBlockers, treeX, tree.position.z, 0.58, 0.58, tree);
+    }
+  });
+
+  // Give the main street a continuous, readable neighborhood on both sides.
+  // The buildings stay behind the sidewalks so the road remains open to play.
+  for (let index = 0; index < 25; index += 1) {
+    const x = 4.5 + index * 4;
+    for (const side of [-1, 1]) {
+      if (side < 0 && index >= 1 && index <= 2) continue;
+      // Keep the riverside bridge approach clear of buildings and collisions.
+      if (side > 0 && (index === 8 || index === 9)) continue;
+      const z = side * 13.4;
+      const variant = index * 2 + (side > 0 ? 1 : 0);
+      if (index % 5 === 2) {
+        const house = createVillageHouse(scene, x, z, variant);
+        registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.55, 1.85, house);
+      } else {
+        const building = createBuilding(scene, x, z, 3.25, 8 + (index % 4) * 2.4, 4.2, variant);
+        if (side > 0) building.rotation.y = Math.PI;
+        registerLandmarkCollision(solidRects, cameraBlockers, x, z, 1.75, 2.2, building);
+      }
+    }
+  }
+
+  // Add a small residential row around the starting stretch as well, so the
+  // player sees homes immediately after entering the city.
+  for (const [index, x] of [0, 8].entries()) {
+    for (const side of [-1, 1]) {
+      const z = side * 19;
+      const house = createVillageHouse(scene, x, z, 70 + index * 2 + (side > 0 ? 1 : 0));
+      registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.55, 1.85, house);
+    }
+  }
+
+  const roadCars = [
+    [8, -9.3, 0x34cbe0], [31, 9.3, 0xff658e], [52, -9.3, 0xffc45e],
+    [73, 9.3, 0xa87bff], [95, -9.3, 0x58d69a]
+  ];
+  const animatedCars = roadCars.map(([x, z, color], index) => {
+    const car = createCityCar(scene, x, z, color, index % 2 ? Math.PI : 0);
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 1.2, 0.75, car);
+    car.userData.baseX = x;
+    car.userData.direction = index % 2 ? -1 : 1;
+    car.userData.speed = 0.55 + (index % 3) * 0.14;
+    return car;
+  });
+  const citizens = [
+    [5.2, 7.8, 0xff78bd, Math.PI],
+    [19, -5.8, 0x67e3ef, 0],
+    [29, 11.5, 0xffcb75, Math.PI],
+    [42, -7.2, 0xb78cff, 0],
+    [67, 7.2, 0x76dfb0, Math.PI],
+    [88, -5.8, 0xff8e70, 0]
+  ].map(([x, z, color, facing], index) => {
+    const citizen = createCitizen(scene, x, z, color, facing);
+    citizen.userData.baseZ = z;
+    citizen.userData.baseX = x;
+    citizen.userData.direction = index % 2 ? -1 : 1;
+    citizen.userData.speed = 0.12 + (index % 3) * 0.025;
+    return citizen;
+  });
+  for (const [x, z] of [[18, -10], [45, 10], [65, -10], [88, 10]]) {
+    createLantern(scene, x, z, x % 2 ? 0xffb477 : 0x66eaff);
+  }
   for (const [x, z, variant] of [[27, 20, 0], [47, -28, 1], [72, 22, 2], [84, -31, 3]]) {
     const house = createVillageHouse(scene, x, z, variant);
     registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.15, 1.9, house);
   }
   createPark(scene, 63, -56);
   createToriiGate(scene, 55, -44, 1.15);
+  const toriiNeighborhood = [
+    [43, -54, 2], [43, -34, 4], [67, -34, 5],
+    [55, -68, 6], [55, -24, 7], [73, -66, 0]
+  ];
+  toriiNeighborhood.forEach(([x, z, variant], index) => {
+    const house = index % 2 === 0
+      ? createVillageHouse(scene, x, z, variant + 80)
+      : createBuilding(scene, x, z, 4.6, 9 + (index % 3) * 2, 4.2, variant + 80);
+    if (index % 2 === 1 && z > 0) house.rotation.y = Math.PI;
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.4, 2.2, house);
+  });
   const startingHillNorth = createHill(scene, 29, -86, 1.15);
   registerLandmarkCollision(solidRects, cameraBlockers, 29, -86, 15, 12, startingHillNorth);
   const startingHillSouth = createHill(scene, 74, 50, 0.9);
   registerLandmarkCollision(solidRects, cameraBlockers, 74, 50, 12, 9, startingHillSouth);
+
+  // A single, explorable village district sits just beyond the south road.
+  const villagePathMaterial = material(0x71665d, { roughness: 0.94, metalness: 0.02 });
+  const villagePath = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 15), villagePathMaterial);
+  villagePath.rotation.x = -Math.PI / 2;
+  villagePath.position.set(50, -0.04, 43.5);
+  villagePath.receiveShadow = true;
+  scene.add(villagePath);
+  const villageSquare = new THREE.Mesh(new THREE.PlaneGeometry(23, 19), material(0x6c625b, { roughness: 0.91, metalness: 0.04 }));
+  villageSquare.rotation.x = -Math.PI / 2;
+  villageSquare.position.set(50, -0.035, 56.5);
+  villageSquare.receiveShadow = true;
+  scene.add(villageSquare);
+
+  createToriiGate(scene, 50, 47, 0.92);
+  const signCanvas = document.createElement("canvas");
+  signCanvas.width = 512;
+  signCanvas.height = 192;
+  const signContext = signCanvas.getContext("2d");
+  signContext.fillStyle = "#243949";
+  signContext.fillRect(0, 0, signCanvas.width, signCanvas.height);
+  signContext.strokeStyle = "#e6bd78";
+  signContext.lineWidth = 10;
+  signContext.strokeRect(10, 10, signCanvas.width - 20, signCanvas.height - 20);
+  signContext.textAlign = "center";
+  signContext.fillStyle = "#fff1cf";
+  signContext.font = "700 58px sans-serif";
+  signContext.fillText("SAKURA VILLAGE", 256, 88);
+  signContext.fillStyle = "#f4c779";
+  signContext.font = "600 25px sans-serif";
+  signContext.fillText("MARKET / WELL / GARDENS", 256, 143);
+  const villageSignTexture = new THREE.CanvasTexture(signCanvas);
+  villageSignTexture.colorSpace = THREE.SRGBColorSpace;
+  const villageSign = new THREE.Group();
+  box(villageSign, 0.12, 2.05, 0.12, 0x59423b, -1.15, 1.02, 0, { roughness: 0.9 });
+  box(villageSign, 0.12, 2.05, 0.12, 0x59423b, 1.15, 1.02, 0, { roughness: 0.9 });
+  const signBoard = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 1), new THREE.MeshStandardMaterial({ map: villageSignTexture, roughness: 0.78, metalness: 0.04, side: THREE.DoubleSide }));
+  signBoard.position.set(0, 2.15, 0.045);
+  villageSign.add(signBoard);
+  villageSign.position.set(50, 0, 44.7);
+  scene.add(villageSign);
+  const villageHouseSpots = [[39, 50, 0], [58, 50, 1], [39, 64, 2], [58, 64, 3]];
+  villageHouseSpots.forEach(([x, z, variant]) => {
+    const house = createVillageHouse(scene, x, z, variant);
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 2.15, 1.9, house);
+  });
+  const villageStalls = [
+    [44, 59, 0xe36f70],
+    [60, 59, 0x55bfc3]
+  ];
+  villageStalls.forEach(([x, z, color]) => {
+    const stall = createVillageMarketStall(scene, x, z, color);
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 1.55, 0.85, stall);
+  });
+  const villageWell = createVillageWell(scene, 51, 52);
+  registerLandmarkCollision(solidRects, cameraBlockers, 51, 52, 0.9, 0.9, villageWell);
+  const villageGarden = createVillageGarden(scene, 30, 66, 5);
+  registerLandmarkCollision(solidRects, cameraBlockers, 30, 66, 4.2, 3.2, villageGarden);
+  const villagePond = new THREE.Mesh(new THREE.CircleGeometry(2.25, 24), material(0x28758a, { emissive: 0x105268, emissiveIntensity: 0.52, roughness: 0.24, metalness: 0.48 }));
+  villagePond.rotation.x = -Math.PI / 2;
+  villagePond.scale.set(1.5, 0.82, 1);
+  villagePond.position.set(31, -0.015, 53);
+  scene.add(villagePond);
+  for (let stone = 0; stone < 5; stone += 1) {
+    const stepStone = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.12, 7), material(0x9b9285, { roughness: 0.96 }));
+    stepStone.position.set(29 + stone * 0.95, 0.01, 53.7 + Math.sin(stone * 1.4) * 0.32);
+    scene.add(stepStone);
+  }
+  const villageTrees = [[30, 45], [35, 59], [63, 68], [68, 47]];
+  villageTrees.forEach(([x, z], index) => {
+    if (x > 62 && z < 60) return;
+    const tree = createTree(scene, x, z, index + 40);
+    registerLandmarkCollision(solidRects, cameraBlockers, x, z, 0.78, 0.78, tree);
+  });
+  for (const [x, z] of [[43, 45], [57, 45], [36, 57], [50, 68]]) createLantern(scene, x, z, 0xffc477);
+  for (const [x, z, color] of [[47, 54, 0xffa85b], [55, 54, 0xffcf72], [47, 63, 0x74d9c0], [55, 63, 0xf2839a]]) {
+    sphere(scene, 0.18, color, x, 0.19, z, [1.4, 0.75, 1.1], { emissive: color, emissiveIntensity: 0.22 });
+  }
+  createVillageResident(scene, 46, 56, 0xd56c76, 0x443247);
+  createVillageResident(scene, 56, 56, 0x4f9b86, 0x302c3d);
 
   const extensionFloorMaterial = material(0x171d38, { roughness: 0.44, metalness: 0.38 });
   const extensionStreetMaterial = material(0x11152f, { roughness: 0.31, metalness: 0.56 });
@@ -1286,12 +1539,13 @@ export function createScene(canvas, previewCanvas) {
   for (const [x, z] of [[33, 14.1], [43, 14.1], [38, 17.7]]) solidRects.push({ x, z, halfWidth: 0.46, halfDepth: 0.46 });
 
   const locations = [
-    { id: "castle", name: "Ancient Castle", x: 8, z: -11.7, radius: 3.2, description: "A lantern-lit stronghold watching over old Nagoya.", objective: "Explore the castle entrance." },
-    { id: "temple", name: "Ancient Temple", x: 11, z: -4, radius: 2.7, description: "A peaceful wooden hall shelters a quiet, mysterious energy.", objective: "Investigate the temple grounds." },
-    { id: "shopping", name: "Traditional Shopping Street", x: 3.35, z: -4.3, radius: 2.8, description: "Paper lanterns glow over the lively heart of the old city.", objective: "Find someone who knows about the strange signal." },
-    { id: "modern", name: "Future District", x: 27, z: -14.1, radius: 3.1, description: "Blue-lit towers and neon signs mark modern Nagoya.", objective: "Investigate the signal near the towers." },
-    { id: "park", name: "Cherry Blossom Park", x: 38, z: 12.2, radius: 3.1, description: "A quiet garden, pond and blossom trees sit beyond the riverside bridge.", objective: "Search the park for clues." },
-    { id: "shrine", name: "Old Shrine", x: 91, z: 1.05, radius: 3.2, description: "Beyond the torii, an old shrine hums with an unfamiliar energy.", objective: "Search the shrine grounds." }
+    { id: "village", name: "Sakura Village", x: 50, z: 56, radius: 6.5, description: "Pass through the torii into a living village square with family homes, a market, a well, a garden and a pond.", objective: "Explore the village and search the market square." },
+    { id: "castle", name: "Ancient Castle", x: 8, z: -11.7, radius: 4.8, description: "A lantern-lit stronghold watching over old Nagoya.", objective: "Explore the castle entrance." },
+    { id: "temple", name: "Ancient Temple", x: 11, z: -4, radius: 4.8, description: "A peaceful wooden hall shelters a quiet, mysterious energy.", objective: "Investigate the temple grounds." },
+    { id: "shopping", name: "Traditional Shopping Street", x: 3.35, z: -4.3, radius: 4.8, description: "Paper lanterns glow over the lively heart of the old city.", objective: "Find someone who knows about the strange signal." },
+    { id: "modern", name: "Future District", x: 9.8, z: -23.5, radius: 5, description: "Blue-lit towers and neon signs mark modern Nagoya.", objective: "Investigate the signal near the towers." },
+    { id: "park", name: "Cherry Blossom Park", x: 38, z: 12.2, radius: 6, description: "A quiet garden, pond and blossom trees sit beyond the riverside bridge.", objective: "Search the park for clues." },
+    { id: "shrine", name: "Old Shrine", x: 91, z: 1.05, radius: 5, description: "Beyond the torii, an old shrine hums with an unfamiliar energy.", objective: "Search the shrine grounds." }
   ];
   const locationMarkers = locations.map((location) => {
     const marker = createLocationMarker(location);
@@ -1337,6 +1591,63 @@ export function createScene(canvas, previewCanvas) {
   const petals = new THREE.Points(petalGeometry, new THREE.PointsMaterial({ color: 0xffa8d4, size: 0.105, transparent: true, opacity: 0.72, depthWrite: false, sizeAttenuation: true }));
   scene.add(petals);
 
+  const snowPositions = new Float32Array(220 * 3);
+  const snowOffsets = new Float32Array(220 * 3);
+  for (let index = 0; index < 220; index += 1) {
+    snowOffsets[index * 3] = (index * 37 % 260) / 10 - 13;
+    snowOffsets[index * 3 + 1] = (index * 23 % 86) / 10 + 0.5;
+    snowOffsets[index * 3 + 2] = (index * 53 % 140) / 10 - 18;
+  }
+  const snowGeometry = new THREE.BufferGeometry();
+  snowGeometry.setAttribute("position", new THREE.BufferAttribute(snowPositions, 3));
+  const snow = new THREE.Points(snowGeometry, new THREE.PointsMaterial({
+    color: 0xd8f4ff,
+    size: 0.12,
+    sizeAttenuation: true,
+    transparent: true,
+    opacity: 0.94,
+    depthWrite: false,
+    sizeAttenuation: true
+  }));
+  snow.visible = false;
+  scene.add(snow);
+
+  const rainPositions = new Float32Array(160 * 2 * 3);
+  const rainOffsets = new Float32Array(160 * 3);
+  for (let index = 0; index < 160; index += 1) {
+    rainOffsets[index * 3] = (index * 47 % 280) / 10 - 14;
+    rainOffsets[index * 3 + 1] = (index * 31 % 100) / 10;
+    rainOffsets[index * 3 + 2] = (index * 67 % 220) / 10 - 11;
+  }
+  const rainGeometry = new THREE.BufferGeometry();
+  rainGeometry.setAttribute("position", new THREE.BufferAttribute(rainPositions, 3));
+  const rain = new THREE.LineSegments(rainGeometry, new THREE.LineBasicMaterial({
+    color: 0x9beaff,
+    transparent: true,
+    opacity: 0.52,
+    depthWrite: false
+  }));
+  rain.visible = false;
+  scene.add(rain);
+
+  const mistPositions = new Float32Array(90 * 3);
+  for (let index = 0; index < 90; index += 1) {
+    mistPositions[index * 3] = (index * 17 % 110) - 5;
+    mistPositions[index * 3 + 1] = 0.5 + (index * 11 % 28) / 4;
+    mistPositions[index * 3 + 2] = -18 + (index * 29 % 70) / 3.5;
+  }
+  const mistGeometry = new THREE.BufferGeometry();
+  mistGeometry.setAttribute("position", new THREE.BufferAttribute(mistPositions, 3));
+  const mist = new THREE.Points(mistGeometry, new THREE.PointsMaterial({
+    color: 0xb9e8ff,
+    size: 0.055,
+    transparent: true,
+    opacity: 0.24,
+    depthWrite: false,
+    sizeAttenuation: true
+  }));
+  scene.add(mist);
+
   const shardMap = new Map();
   const enemyMap = new Map();
   const energyPointMap = new Map();
@@ -1348,6 +1659,7 @@ export function createScene(canvas, previewCanvas) {
   let lastPreviewRender = 0;
   let smoothedHeading = Math.PI;
   let smoothedStride = 0;
+  let celebrationMode = false;
   let smoothedLean = 0;
 
   const previewRenderer = makeRenderer(previewCanvas, { antialias: false, alpha: false, pixelRatio: 1 });
@@ -1435,7 +1747,7 @@ export function createScene(canvas, previewCanvas) {
     });
     enemies.forEach((enemy) => {
       const group = enemyMap.get(enemy) || makeEnemy(enemy);
-      group.visible = enemy.alive;
+      group.visible = enemy.alive || (enemy.hitAt > 0 && performance.now() - enemy.hitAt < 340);
     });
   }
 
@@ -1545,7 +1857,7 @@ export function createScene(canvas, previewCanvas) {
     for (const point of points || []) {
       if (point.activated) continue;
       const distance = Math.hypot(playerX - point.x, playerZ - point.z);
-      if (distance <= (point.interactionRadius || 2.15) && (!closest || distance < closest.distance)) closest = { ...point, distance };
+      if (distance <= Math.max(4.2, point.interactionRadius || 2.15) && (!closest || distance < closest.distance)) closest = { ...point, distance };
     }
     return closest;
   }
@@ -1584,6 +1896,7 @@ export function createScene(canvas, previewCanvas) {
     const heroElevation = Math.max(0, (470 - (state.player.y + state.player.height)) * UNIT);
     const heroX = (state.player.x + state.player.width / 2) * UNIT;
     const heroZ = state.player.z || 0;
+    const weatherMode = state.weatherMode === "snow" || state.weatherMode === "rain" ? state.weatherMode : "sakura";
     hero.position.set(heroX, heroElevation + Math.sin(time / 175) * (state.player.onGround ? 0.025 : 0), heroZ);
     const targetHeading = state.player.heading ?? Math.PI;
     const headingDelta = Math.atan2(Math.sin(targetHeading - smoothedHeading), Math.cos(targetHeading - smoothedHeading));
@@ -1610,7 +1923,19 @@ export function createScene(canvas, previewCanvas) {
     hero.userData.slash.visible = state.player.attackTime > 0;
     hero.userData.slash.scale.setScalar(0.75 + state.player.attackTime / 650);
     hero.userData.slash.material.opacity = Math.min(1, state.player.attackTime / 90);
-    hero.visible = !(state.player.invulnerable > 0 && Math.floor(time / 90) % 2 === 0);
+    if (state.celebration || celebrationMode) {
+      const beat = time / 120;
+      hero.position.y += 0.1 + Math.abs(Math.sin(beat)) * 0.16;
+      hero.rotation.z = Math.sin(beat) * 0.16;
+      hero.userData.body.rotation.y = Math.sin(beat) * 0.24;
+      hero.userData.legs[0].rotation.z = Math.sin(beat) * 0.82;
+      hero.userData.legs[1].rotation.z = -Math.sin(beat) * 0.82;
+      hero.userData.arms[0].rotation.z = 0.55 + Math.sin(beat + Math.PI) * 0.72;
+      hero.userData.arms[1].rotation.z = -0.55 + Math.sin(beat) * 0.72;
+      hero.userData.arms[0].rotation.x = Math.sin(beat) * 0.48;
+      hero.userData.arms[1].rotation.x = Math.sin(beat + Math.PI) * 0.48;
+    }
+    hero.visible = state.cameraView !== "FPP" && !(state.player.invulnerable > 0 && Math.floor(time / 90) % 2 === 0);
 
     const coOpPlayer = state.gameMode && state.gameMode !== "single" ? state.playerTwo : null;
     heroTwo.visible = Boolean(coOpPlayer);
@@ -1661,12 +1986,20 @@ export function createScene(canvas, previewCanvas) {
     });
     state.enemies.forEach((enemy) => {
       const group = enemyMap.get(enemy);
-      if (!group || !enemy.alive) return;
-      group.position.x = enemy.x * UNIT;
-      group.position.z = enemy.z ?? (enemy.homeX % 2 ? -0.48 : 0.42);
-      group.position.y = Math.sin(time / 210 + enemy.phase) * 0.035;
-      group.rotation.y = Math.sin(time / 500 + enemy.phase) * 0.08;
-      group.userData.body.material.emissive.setHex(enemy.hitFlash > 0 ? 0x55203e : 0x000000);
+      if (!group) return;
+      const impactAge = enemy.hitAt > 0 ? time - enemy.hitAt : Infinity;
+      const impactProgress = Math.min(1, Math.max(0, impactAge / 340));
+      const impactActive = !enemy.alive && impactAge < 340;
+      group.visible = enemy.alive || impactActive;
+      if (!group.visible) return;
+      const hitPush = impactActive ? Math.sin(impactProgress * Math.PI * 0.72) * 0.48 : 0;
+      group.position.x = enemy.x * UNIT + (enemy.hitDirectionX || 0) * hitPush;
+      group.position.z = (enemy.z ?? (enemy.homeX % 2 ? -0.48 : 0.42)) + (enemy.hitDirectionZ || 0) * hitPush;
+      group.position.y = Math.sin(time / 210 + enemy.phase) * 0.035 + (impactActive ? Math.sin(impactProgress * Math.PI) * 0.24 : 0);
+      group.rotation.y = impactActive ? (enemy.hitDirectionX || 1) * impactProgress * 0.8 : Math.sin(time / 500 + enemy.phase) * 0.08;
+      group.rotation.z = impactActive ? -(enemy.hitDirectionX || 1) * Math.sin(impactProgress * Math.PI) * 0.24 : 0;
+      group.scale.setScalar(impactActive ? 1 - impactProgress * 0.72 : 1);
+      group.userData.body.material.emissive.setHex(impactActive ? (impactProgress < 0.34 ? 0xffc45c : 0x55203e) : 0x000000);
     });
     for (const point of challenge?.points || []) {
       const visual = energyPointMap.get(point.id);
@@ -1726,6 +2059,61 @@ export function createScene(canvas, previewCanvas) {
       );
     }
     petalAttribute.needsUpdate = true;
+    petals.visible = weatherMode === "sakura";
+    snow.visible = weatherMode === "snow";
+    rain.visible = weatherMode === "rain";
+    if (weatherMode === "snow") {
+      const snowAttribute = snowGeometry.getAttribute("position");
+      for (let index = 0; index < snowAttribute.count; index += 1) {
+        const fall = ((snowOffsets[index * 3 + 1] - time / 1000 * 1.2) % 8.6 + 8.6) % 8.6;
+        snowAttribute.setXYZ(
+          index,
+          heroX + snowOffsets[index * 3] + Math.sin(time / 950 + index) * 0.34,
+          fall + 1.3,
+          heroZ + snowOffsets[index * 3 + 2] + Math.cos(time / 1200 + index * 0.7) * 0.24
+        );
+      }
+      snowAttribute.needsUpdate = true;
+    }
+    if (weatherMode === "rain") {
+      const rainAttribute = rainGeometry.getAttribute("position");
+      for (let index = 0; index < rainOffsets.length / 3; index += 1) {
+        const fall = ((rainOffsets[index * 3 + 1] - time / 1000 * 12) % 10 + 10) % 10;
+        const x = heroX + rainOffsets[index * 3] + Math.sin(time / 520 + index) * 0.16;
+        const z = heroZ + rainOffsets[index * 3 + 2];
+        rainAttribute.setXYZ(index * 2, x, fall + 0.85, z);
+        rainAttribute.setXYZ(index * 2 + 1, x - 0.12, fall, z);
+      }
+      rainAttribute.needsUpdate = true;
+    }
+    animatedCars.forEach((car) => {
+      const span = 96;
+      const x = car.userData.baseX + car.userData.direction * (((time / 1000 * car.userData.speed) + car.userData.baseX) % span);
+      car.position.x = ((x + 4) % (span + 8)) + (x < -4 ? span : 0) - 4;
+      car.position.y = 0.015 + Math.abs(Math.sin(time / 260 + car.userData.baseX)) * 0.018;
+      car.rotation.y = car.userData.direction > 0 ? 0 : Math.PI;
+      car.children.forEach((wheel) => {
+        if (wheel.geometry?.type === "CylinderGeometry") wheel.rotation.z = time / 260 * car.userData.direction;
+      });
+    });
+    citizens.forEach((citizen, index) => {
+      const wave = Math.sin(time / (1600 + index * 180) + index);
+      citizen.position.x = citizen.userData.baseX + wave * 1.35;
+      citizen.position.z = citizen.userData.baseZ + Math.cos(time / (1900 + index * 170) + index) * 0.42;
+      citizen.rotation.y = citizen.position.x > citizen.userData.baseX ? 0 : Math.PI;
+      citizen.userData.legs[0].rotation.z = Math.sin(time / (180 - index * 8)) * 0.34;
+      citizen.userData.legs[1].rotation.z = -Math.sin(time / (180 - index * 8)) * 0.34;
+      citizen.position.y = Math.abs(Math.sin(time / 320 + index)) * 0.025;
+    });
+    const mistAttribute = mistGeometry.getAttribute("position");
+    for (let index = 0; index < mistAttribute.count; index += 1) {
+      const x = mistPositions[index * 3] + ((time / 9000 + index * 0.07) % 12);
+      const y = mistPositions[index * 3 + 1] + Math.sin(time / 1600 + index) * 0.12;
+      const z = mistPositions[index * 3 + 2] + Math.cos(time / 2100 + index) * 0.18;
+      mistAttribute.setXYZ(index, x, y, z);
+    }
+    mistAttribute.needsUpdate = true;
+    mist.material.opacity = 0.18 + nightGlow * 0.16;
     cityAmbient.intensity = 1.65 + daylight * 0.32 + restorationProgress * 0.9;
     keyLight.intensity = 2.6 + daylight * 0.65 + restorationProgress * 1.1;
     neonFill.intensity = 54 + nightGlow * 20 + restorationProgress * 82;
@@ -1733,14 +2121,25 @@ export function createScene(canvas, previewCanvas) {
     gateFill.intensity = 82 + nightGlow * 20 + restorationProgress * 83;
     cycleSkyColor.copy(originalSkyColor).lerp(daylightSkyColor, daylight * 0.72);
     cycleFogColor.copy(originalFogColor).lerp(daylightFogColor, daylight * 0.52);
+    if (weatherMode === "snow") {
+      cycleSkyColor.lerp(snowSkyColor, 0.38);
+      cycleFogColor.lerp(snowFogColor, 0.52);
+    } else if (weatherMode === "rain") {
+      cycleSkyColor.lerp(rainSkyColor, 0.48);
+      cycleFogColor.lerp(rainFogColor, 0.62);
+    }
+    scene.fog.near = weatherMode === "rain" ? 27 : 37;
+    scene.fog.far = weatherMode === "rain" ? 82 : 105;
     scene.background.copy(cycleSkyColor).lerp(restoredSkyColor, restorationProgress);
     scene.fog.color.copy(cycleFogColor).lerp(restoredFogColor, restorationProgress);
     backdrop.sky.material.color.copy(nightBackdropColor).lerp(sunsetBackdropColor, daylight);
+    if (weatherMode === "snow") backdrop.sky.material.color.lerp(snowBackdropColor, 0.7);
+    if (weatherMode === "rain") backdrop.sky.material.color.lerp(rainBackdropColor, 0.9);
     backdrop.moon.material.color.copy(nightMoonColor).lerp(dayMoonColor, daylight * 0.8);
     backdrop.moonRings.material.opacity = 0.8 * (1 - daylight * 0.72);
     backdrop.stars.material.opacity = 0.78 * (1 - daylight * 0.88);
     cityLightMaterials.forEach((lightMaterial) => {
-      lightMaterial.emissiveIntensity = lightMaterial.userData.cityBaseIntensity * (0.38 + nightGlow * 0.18 + restorationProgress * 0.88);
+      lightMaterial.emissiveIntensity = lightMaterial.userData.cityBaseIntensity * (0.38 + nightGlow * 0.18 + restorationProgress * 0.88 + (weatherMode === "rain" ? 0.3 : 0));
     });
     restorationLines.forEach((line) => {
       line.visible = restorationProgress > 0;
@@ -1766,7 +2165,8 @@ export function createScene(canvas, previewCanvas) {
       }
     }
 
-    const orbitYaw = state.cameraOrbit || 0;
+    const celebrating = Boolean(state.celebration || celebrationMode);
+    const orbitYaw = (state.cameraOrbit || 0) + (celebrating ? Math.PI : 0);
     if (challenge?.villainState === "INTRO") {
       cameraLookTarget.set(villain.position.x, 1.35, villain.position.z);
       const desiredCamera = new THREE.Vector3(villain.position.x + 4.5, 3.7, villain.position.z + 6.2);
@@ -1777,6 +2177,16 @@ export function createScene(canvas, previewCanvas) {
         camera.position.lerp(desiredCamera, 1 - Math.exp(-elapsed * 2.3));
       }
       smoothCameraLookAt(cameraLookTarget, elapsed, 3.4);
+    } else if (state.cameraView === "FPP") {
+      const desiredCamera = new THREE.Vector3(heroX, heroElevation + 1.58, heroZ);
+      if (!cameraInitialized) {
+        camera.position.copy(desiredCamera);
+        cameraInitialized = true;
+      } else {
+        camera.position.lerp(desiredCamera, 1 - Math.exp(-elapsed * 16));
+      }
+      cameraLookTarget.set(heroX - Math.sin(orbitYaw) * 8, desiredCamera.y + Math.tan(state.cameraPitch || 0) * 8, heroZ - Math.cos(orbitYaw) * 8);
+      smoothCameraLookAt(cameraLookTarget, elapsed, 16);
     } else {
       const secondX = coOpPlayer ? (coOpPlayer.x + coOpPlayer.width / 2) * UNIT : heroX;
       const secondZ = coOpPlayer ? coOpPlayer.z || 0 : heroZ;
@@ -1803,7 +2213,7 @@ export function createScene(canvas, previewCanvas) {
       } else {
         camera.position.lerp(desiredCamera, 1 - Math.exp(-elapsed * 7));
       }
-      cameraLookTarget.set(focus.x + 0.7 - Math.sin(orbitYaw) * 1.25, focus.y + 0.2, focus.z - Math.cos(orbitYaw) * 1.25);
+      cameraLookTarget.set(focus.x + 0.7 - Math.sin(orbitYaw) * 1.25, focus.y + 0.2 + Math.tan(state.cameraPitch || 0) * 7, focus.z - Math.cos(orbitYaw) * 1.25);
       smoothCameraLookAt(cameraLookTarget, elapsed, 8);
     }
     renderer.render(scene, camera);
@@ -1822,6 +2232,7 @@ export function createScene(canvas, previewCanvas) {
   return {
     resize,
     render,
+    setCelebration(active) { celebrationMode = Boolean(active); },
     syncObjects,
     resolveMovement,
     getNearbyLocation,
